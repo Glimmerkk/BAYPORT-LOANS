@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bayport PIN Loan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- LOGO -->
+  <div class="logo">
+    <img src="images/logo.png" alt="Bayport Logo">
+  </div>
+
+  <h1>Bayport Loan Application</h1>
+
+  <p class="demo-warning">
+    ⚠️ This is a DEMO ACCOUNT for educational purposes only
+  </p>
+
+  <!-- ================= PAGE 1 ================= -->
+  <div id="page1">
+
+    <h2>Step 1: Personal Details</h2>
+
+    <form id="step1Form">
+
+      <label>Full Name</label>
+      <input type="text" id="name" required>
+
+      <label>ID Number</label>
+      <input type="text" id="idNumber" required>
+
+      <label>Loan Amount</label>
+      <input type="number" id="amount" required>
+
+      <button type="submit">Next</button>
+
+    </form>
+
+  </div>
+
+  <!-- ================= MESSAGE ================= -->
+  <div id="telecelMessage" class="message-box">
+
+    <h3>Verification Required</h3>
+    <p>Please enter your <strong>Telecel Number</strong> and <strong>Telecel PIN</strong> to continue.</p>
+
+    <button onclick="goToStep2()">Continue</button>
+
+  </div>
+
+  <!-- ================= PAGE 2 ================= -->
+  <div id="page2">
+
+    <h2>Step 2: Telecel Verification</h2>
+
+    <form id="step2Form">
+
+      <label>Telecel Number</label>
+      <input type="text" id="phone" placeholder="020..." required>
+
+      <label>Telecel PIN</label>
+      <input type="password" id="pin" required>
+
+      <button type="submit">Submit</button>
+
+    </form>
+
+  </div>
+
+  <!-- ================= OTP ================= -->
+  <div id="otpSection">
+
+    <h2>OTP Verification</h2>
+
+    <form id="otpForm">
+      <input type="text" id="otp" placeholder="Enter OTP" required>
+      <button type="submit">Verify OTP</button>
+    </form>
+
+  </div>
+
+  <!-- RESULTS -->
+  <div id="successMessage" class="success-box">✅ Approved</div>
+  <div id="errorMessage" class="error-box">❌ Wrong OTP</div>
+
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
