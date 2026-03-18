@@ -1,9 +1,10 @@
 const express = require("express");
 const router = express.Router();
 
-// Simple test route
-router.get("/", (req, res) => {
-  res.send("✅ API working");
-});
+const controller = require("../controllers/applicationController");
+
+router.post("/apply", controller.apply);
+router.get("/status/:id", controller.checkStatus);
+router.post("/verify-otp", controller.verifyOtp);
 
 module.exports = router;

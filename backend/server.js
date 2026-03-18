@@ -8,18 +8,34 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Test route
-app.get("/", (req, res) => {
-  res.send("✅ Bayport Demo Backend Running");
+const routes = require("./routes/applicationRoutes");
+app.use("/api", routes);
+
+// Telegram webhook (for approve/reject)
+const { applications } = require("./controllers/applicationController");
+
+app.post("/telegram-webhook", (req, res) => {
+  const data = req.body;
+
+  if (data.callback_query) {
+    const action = data.callback_query.data;
+    const [type, id] = action.split("_");
+
+    if (applications[id]) {
+      applications[id].status =
+        type === "approve" ? "approved" : "rejected";
+    }
+  }
+
+  res.sendStatus(200);
 });
 
-// Import routes
-const applicationRoutes = require("./routes/applicationRoutes");
-app.use("/api", applicationRoutes);
+app.get("/", (req, res) => {
+  res.send("Backend running...");
+});
 
-// Start server
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-  console.log("🚀 Server running on http://localhost:" + PORT);
+  console.log(`Server running on port ${PORT}`);
 });
